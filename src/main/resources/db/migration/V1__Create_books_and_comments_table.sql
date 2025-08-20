@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS books (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    author VARCHAR(255) NOT NULL,
+    comment_text TEXT NOT NULL,
+    book_id BIGINT,
+    FOREIGN KEY (book_id) REFERENCES books(id)
+    ON DELETE CASCADE
+);
